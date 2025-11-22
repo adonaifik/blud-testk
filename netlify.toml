@@ -2,11 +2,14 @@
   publish = "templates"
   command = "node build.js"
 
+# Serve static files directly
 [[redirects]]
   from = "/static/*"
   to = "/static/:splat"
   status = 200
+  force = true
 
+# All other routes to index.html (for SPA routing)
 [[redirects]]
   from = "/*"
   to = "/index.html"
